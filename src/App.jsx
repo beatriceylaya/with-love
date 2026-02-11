@@ -51,7 +51,7 @@ const STYLE_THEMES = [
 const getInitialIdFromUrl = () => {
   if (typeof window === "undefined") return null;
   const id = new URLSearchParams(window.location.search).get("id");
-  return id && /^\d+$/.test(id) ? id : null;
+  return id;
 };
 
 const getSealMark = (name) => {
@@ -110,7 +110,7 @@ export default function ValentinesLetterApp() {
         const { data, error } = await supabase
           .from("letters")
           .select("*")
-          .eq("id", initialId)
+          .eq("share_id", initialId)
           .single();
 
         if (error) throw error;
@@ -275,12 +275,10 @@ export default function ValentinesLetterApp() {
     };
     
     try {
-      console.log('Saving letter to Supabase:', letterData);
-      
       const { data, error } = await supabase
         .from('letters')
         .insert(letterData)
-        .select('id')
+        .select('share_id')
         .single();
       
       if (error) {
@@ -289,14 +287,13 @@ export default function ValentinesLetterApp() {
         return null;
       }
       
-      console.log('Letter saved successfully:', data);
-      const newId = data?.id;
+      const newId = data?.share_id;
       if (newId === null || newId === undefined) {
         alert('Saved, but could not retrieve the new letter ID. Please try again.');
         return null;
       }
       setLetterId(newId);
-      return String(newId);
+      return newId;
     } catch (error) {
       console.error('Failed to save letter:', error);
       alert('Failed to save letter. Please try again.');
