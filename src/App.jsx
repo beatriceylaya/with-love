@@ -975,6 +975,28 @@ export default function ValentinesLetterApp() {
             </p>
           </div>
         </div>
+
+        {/* Credits */}
+        <div style={{
+          marginTop: '2rem',
+          textAlign: 'center',
+          fontSize: '0.75rem',
+          color: '#666'
+        }}>
+          made with love by{' '}
+          <a
+            href="https://instagram.com/beatriceylaya"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: '#FF1493',
+              textDecoration: 'none',
+              fontWeight: 600
+            }}
+          >
+            beezus
+          </a>
+        </div>
       </div>
     );
   }
@@ -1148,7 +1170,7 @@ export default function ValentinesLetterApp() {
         `}
       </style>
 
-      {/* YouTube container (hidden) */}
+      {/* YouTube "audio" player container (hidden). The IFrame API attaches here. */}
       {youtubeUrl && (
         <div
           id={ytContainerIdRef.current}
@@ -1316,6 +1338,38 @@ export default function ValentinesLetterApp() {
             </div>
           </div>
         )
+      )}
+
+      {/* Credits (only once the letter is visible) */}
+      {showLetter && (
+        <div
+          style={{
+            position: "fixed",
+            bottom: "1.5rem",
+            left: "50%",
+            transform: "translateX(-50%)",
+            textAlign: "center",
+            fontSize: "0.75rem",
+            color: "#666",
+            width: "100%",
+            pointerEvents: "none",
+          }}
+        >
+          made with love by{' '}
+          <a
+            href="https://instagram.com/beatriceylaya"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: '#FF1493',
+              textDecoration: 'none',
+              fontWeight: 600,
+              pointerEvents: "auto",
+            }}
+          >
+            beezus
+          </a>
+        </div>
       )}
     </div>
   );
